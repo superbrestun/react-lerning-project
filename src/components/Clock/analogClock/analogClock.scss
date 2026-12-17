@@ -1,0 +1,178 @@
+﻿.analog-clock.gothic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 24px auto;
+
+  .clock-face {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    // Многослойный металлический обод и обсидиановый циферблат
+    background: radial-gradient(
+            circle at center,
+            #16151c 0%,
+            #0d0c10 62%,
+            #060608 100%
+    );
+    border: 8px solid #1b1a20;
+    outline: 2px solid #4a4652;
+    box-shadow:
+            0 18px 45px rgba(0, 0, 0, 0.85),
+            0 0 25px rgba(139, 21, 40, 0.22),
+            inset 0 0 28px rgba(0, 0, 0, 0.95),
+            inset 0 0 6px rgba(190, 182, 172, 0.25);
+  }
+
+  // Тонкие внутренние кольца разметки
+  .inner-ring {
+    position: absolute;
+    inset: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(195, 188, 178, 0.2);
+    pointer-events: none;
+  }
+
+  .filigree-ring {
+    position: absolute;
+    inset: 64px;
+    border-radius: 50%;
+    border: 1px dashed rgba(139, 21, 40, 0.45);
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+  }
+
+  // Засечки по окружности
+  .tick-wrapper {
+    position: absolute;
+    inset: 6px;
+    text-align: center;
+    pointer-events: none;
+
+    .tick {
+      display: inline-block;
+      width: 1px;
+      height: 6px;
+      background-color: rgba(168, 162, 158, 0.3);
+      vertical-align: top;
+    }
+
+    &.major .tick {
+      width: 2px;
+      height: 10px;
+      background-color: #9e1b32;
+      box-shadow: 0 0 6px rgba(158, 27, 50, 0.7);
+    }
+  }
+
+  // Римские цифры
+  .number-wrapper {
+    position: absolute;
+    inset: 22px;
+    text-align: center;
+    pointer-events: none;
+
+    .number {
+      display: inline-block;
+      font-family: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #d6cfc2;
+      text-shadow:
+              0 2px 4px rgba(0, 0, 0, 0.95),
+              0 0 10px rgba(214, 207, 194, 0.2);
+    }
+  }
+
+  // Общие правила для стрелок
+  .hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.9));
+  }
+
+  // Часовая стрелка — широкий готический клинок с гардой
+  .hour-hand {
+    width: 12px;
+    height: 76px;
+    margin-left: -6px;
+    background: linear-gradient(90deg, #6e6a75 0%, #dcd6cc 50%, #4e4b54 100%);
+    clip-path: polygon(
+            50% 0%,
+            82% 24%,
+            68% 72%,
+            100% 84%,
+            65% 92%,
+            65% 100%,
+            35% 100%,
+            35% 92%,
+            0% 84%,
+            32% 72%,
+            18% 24%
+    );
+    z-index: 2;
+  }
+
+  // Минутная стрелка — длинный узкий стилет
+  .minute-hand {
+    width: 8px;
+    height: 112px;
+    margin-left: -4px;
+    background: linear-gradient(90deg, #5d5963 0%, #eae4da 50%, #47444d 100%);
+    clip-path: polygon(
+            50% 0%,
+            85% 14%,
+            65% 86%,
+            100% 92%,
+            62% 100%,
+            38% 100%,
+            0% 92%,
+            35% 86%,
+            15% 14%
+    );
+    z-index: 3;
+  }
+
+  // Секундная стрелка — тонкая багровая игла с противовесом
+  .second-hand {
+    width: 4px;
+    height: 124px;
+    margin-left: -2px;
+    background: linear-gradient(180deg, #d1233f 0%, #7a0f21 100%);
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    z-index: 4;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      width: 6px;
+      height: 22px;
+      transform: translateX(-50%);
+      background-color: #7a0f21;
+      clip-path: polygon(50% 100%, 100% 30%, 50% 0%, 0% 30%);
+    }
+  }
+
+  // Центральная брошь с рубином
+  .center-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #d92644 0%, #6b0b1b 70%, #240308 100%);
+    border: 3px solid #b8b0a4;
+    box-shadow:
+            0 0 0 2px #141318,
+            0 0 12px rgba(217, 38, 68, 0.75);
+    z-index: 5;
+  }
+}

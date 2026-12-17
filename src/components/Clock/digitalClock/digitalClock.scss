@@ -1,0 +1,129 @@
+﻿.digital-clock.gothic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 24px auto;
+
+  // Внешняя кованая рамка
+  .clock-frame {
+    position: relative;
+    padding: 16px 26px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #1b1a20 0%, #0e0d12 100%);
+    border: 3px solid #2b2933;
+    outline: 1px solid #4a4652;
+    box-shadow:
+            0 18px 45px rgba(0, 0, 0, 0.85),
+            0 0 25px rgba(139, 21, 40, 0.22),
+            inset 0 1px 0 rgba(214, 207, 194, 0.15);
+  }
+
+  // Декоративные серебряно-багровые уголки
+  .corner {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: #9e1b32;
+    border-style: solid;
+    pointer-events: none;
+
+    &.top-left {
+      top: 5px;
+      left: 5px;
+      border-width: 2px 0 0 2px;
+    }
+
+    &.top-right {
+      top: 5px;
+      right: 5px;
+      border-width: 2px 2px 0 0;
+    }
+
+    &.bottom-left {
+      bottom: 5px;
+      left: 5px;
+      border-width: 0 0 2px 2px;
+    }
+
+    &.bottom-right {
+      bottom: 5px;
+      right: 5px;
+      border-width: 0 2px 2px 0;
+    }
+  }
+
+  // Внутренний обсидиановый экран дисплея
+  .screen {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 22px;
+    border-radius: 6px;
+    background: radial-gradient(
+            circle at center,
+            #16131a 0%,
+            #09080c 100%
+    );
+    border: 1px solid rgba(195, 188, 178, 0.16);
+    box-shadow:
+            inset 0 0 22px rgba(0, 0, 0, 0.95),
+            inset 0 0 8px rgba(139, 21, 40, 0.2);
+  }
+
+  // Группа из двух цифр с фоновой «подложкой» неактивных сегментов
+  .digit-group {
+    position: relative;
+    font-family: 'DsDigital', monospace;
+    font-size: 68px;
+    line-height: 1;
+    letter-spacing: 3px;
+    user-select: none;
+
+    .ghost-digits {
+      color: rgba(158, 27, 50, 0.12);
+    }
+
+    .active-digits {
+      position: absolute;
+      inset: 0;
+      color: #e6dfd5;
+      text-shadow:
+              0 0 8px rgba(214, 207, 194, 0.45),
+              0 0 18px rgba(158, 27, 50, 0.75),
+              0 2px 4px rgba(0, 0, 0, 0.95);
+    }
+
+    // Блок секунд сделан чуть компактнее и с насыщенным рубиновым свечением
+    &.seconds {
+      font-size: 46px;
+      margin-left: 2px;
+
+      .active-digits {
+        color: #d92644;
+        text-shadow:
+                0 0 10px rgba(217, 38, 68, 0.8),
+                0 0 22px rgba(139, 21, 40, 0.7);
+      }
+    }
+  }
+
+  // Двоеточия-разделители
+  .separator {
+    font-family: 'DsDigital', monospace;
+    font-size: 62px;
+    line-height: 1;
+    color: #9e1b32;
+    text-shadow: 0 0 12px rgba(158, 27, 50, 0.8);
+    animation: gothic-pulse 1s steps(1, end) infinite;
+  }
+}
+
+@keyframes gothic-pulse {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.25;
+  }
+}

@@ -1,0 +1,16 @@
+﻿@use '../../assets/fonts/font-ds-digital';
+
+
+.clock-container{
+  text-align: center;
+  
+  .clock-header{
+    font-size: 56px;
+    font-family: "Cambria Math";
+  }
+  
+  .clock-timer{
+    font-size: 60px;
+    font-family: 'DsDigital';
+  }
+}
