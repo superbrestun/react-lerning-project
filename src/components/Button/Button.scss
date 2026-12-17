@@ -1,0 +1,87 @@
+@mixin button-theme($bg-color, $text-color, $hover-bg, $border-color: $bg-color) {
+  background-color: $bg-color;
+  color: $text-color;
+  border-color: $border-color;
+
+  &:hover:not(:disabled) {
+    background-color: $hover-bg;
+    border-color: $hover-bg;
+  }
+  
+  &.ui-btn--outline {
+    background-color: transparent;
+    color: $border-color;
+    border-color: $border-color;
+
+    &:hover:not(:disabled) {
+      background-color: $bg-color;
+      color: $text-color;
+    }
+  }
+}
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  
+  &--sm {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  &--md {
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+
+  &--lg {
+    padding: 14px 28px;
+    font-size: 18px;
+  }
+  
+  &--primary {
+    @include button-theme(#3b82f6, #ffffff, #2563eb);
+  }
+
+  &--secondary {
+    @include button-theme(#4b5563, #ffffff, #374151);
+  }
+
+  &--danger {
+    @include button-theme(#dc2626, #ffffff, #b91c1c);
+  }
+  
+  &--gothic {
+    @include button-theme(#8b1528, #e6dfd5, #a81930, #9e1b32);
+    font-family: 'Cinzel', 'Palatino Linotype', serif;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+
+    &:hover:not(:disabled) {
+      box-shadow: 0 0 16px rgba(158, 27, 50, 0.7);
+    }
+  }
+  
+  &--full {
+    width: 100%;
+  }
+}
