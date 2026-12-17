@@ -54,7 +54,9 @@ const CategoryContainer = () => {
                 <Row className="category-row g-4">
                     {
                         categories.map((category) => (
-                            <CategoryCard title={category.name}/>
+                            <CategoryCard 
+                                key={category.id}
+                                title={category.name}/>
                         ))
                     }
                 </Row>
